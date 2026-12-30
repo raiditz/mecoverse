@@ -1,0 +1,190 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mecoverse</title>
+<meta name="claude:search" content="A cinematic landing page for Mecoverse. Matte 3D letters in pink, violet and cobalt fly in on black and assemble the name, then a glass navigation bar fades in. Visitors can move the pointer to shift the view and replay the intro.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#000;scroll-behavior:smooth}body{overflow-x:hidden;color:#eceaff;font-family:Manrope,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.glow{position:fixed;inset:0;background:radial-gradient(52% 48% at 50% 53%,#3b32d63d,transparent 70%);opacity:0;transition:opacity 5s}
+nav{position:fixed;z-index:2;top:calc(18px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;display:flex;align-items:center;gap:2px;padding:7px;border-radius:99px;white-space:nowrap;
+background:linear-gradient(180deg,#ffffff1c,#8d86ff0d 45%,#ffffff08);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+box-shadow:inset 0 1px 1px #ffffff66,inset 0 -1px 1px #9d8cff55,inset 0 0 18px #ffffff0d,0 0 0 1px #ffffff17,0 18px 45px #000c,0 8px 40px #3b35d026;transition:opacity 1.1s,filter 1.1s,visibility 1.1s,box-shadow .4s}
+nav::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(130px 60px at var(--x,50%) 0,#ffb4fa40,transparent);opacity:0;transition:opacity .4s}
+nav:hover::before{opacity:1}
+nav:hover{box-shadow:inset 0 1px 1px #ffffff99,inset 0 -1px 2px #ffa6f688,0 0 0 1px #ffffff26,0 22px 55px #000,0 10px 50px #5a48ff40}
+a,button{font:600 13.5px Manrope,system-ui,sans-serif;color:#d9d6f5;text-decoration:none;background:none;border:0;cursor:pointer;border-radius:99px;transition:transform .35s cubic-bezier(.2,1.6,.4,1),background .3s,color .3s,box-shadow .3s}
+nav a{padding:10px 16px;position:relative}
+nav a:hover{transform:translateY(-2px);color:#fff;background:#ffffff17;box-shadow:inset 0 1px 0 #ffffff59,0 6px 16px #0008}
+nav .logo{font-weight:800;color:#fff;font-size:15px}
+nav .cta{background:linear-gradient(135deg,#ffb0f6,#8e83ff);color:#0d0630;margin-left:6px}
+nav .cta:hover{background:linear-gradient(135deg,#ffc8f9,#a59cff);color:#0d0630}
+:focus-visible{outline:2px solid #ffa6f6;outline-offset:2px}
+.foot{position:fixed;z-index:2;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;gap:16px;transition:opacity 1.6s .5s,translate 1.6s .5s}
+.foot p{font-size:14px;line-height:1.6;color:#aaa6cc;max-width:30ch}.foot strong{display:block;color:#fff;font-size:18px}
+button{padding:10px 18px;box-shadow:inset 0 0 0 1px #ffffff2b}button:hover{background:#ffffff14;color:#fff}
+body:not(.on) nav{opacity:0;filter:blur(12px);visibility:hidden}
+body:not(.on) .foot{opacity:0;translate:0 10px;visibility:hidden}
+body.on .glow{opacity:1}
+.fallback{position:fixed;inset:0;display:grid;place-items:center;font:800 14vw Manrope,sans-serif;color:#9d92ff}
+@media(max-width:640px){nav .m{display:none}.foot p span{display:none}}
+main{position:relative;z-index:1}
+main div{height:150vh}main div:last-child{height:100vh}
+.p{position:fixed;inset:0;z-index:1;display:flex;align-items:center;padding:90px clamp(22px,6vw,110px) 8vh;pointer-events:none;visibility:hidden;opacity:0}
+.r{justify-content:flex-end;text-align:right}.c{justify-content:center;text-align:center}
+.k{display:block;will-change:transform}
+h2{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:clamp(76px,min(25vh,15vw),250px);line-height:.86;text-transform:uppercase}
+h2 .k{background:linear-gradient(170deg,#fff 20%,#ffb0f6 55%,#7d70f5);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.03em}
+.p p{color:#c3bfe6;font-size:clamp(15px,2vh,19px);line-height:1.6;max-width:32ch;margin-top:22px}.r p{margin-left:auto}.c p{margin-inline:auto}
+#fin{align-items:flex-end;justify-content:center;padding-bottom:13vh}
+.mag{padding:28px;margin:-28px;perspective:600px;pointer-events:auto}
+body.moved:not(.end) nav{opacity:0;filter:blur(12px);visibility:hidden}
+button.explore{position:relative;overflow:hidden;padding:21px 64px;font-size:18px;font-weight:800;color:#fff;
+background:linear-gradient(180deg,#ffffff24,#8d86ff14 45%,#ffffff0a);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+box-shadow:inset 0 1px 1px #ffffff77,inset 0 -2px 3px #9d8cff77,inset 0 0 22px #ffffff12,0 0 0 1px #ffffff1f,0 22px 50px #000,0 10px 55px #5a48ff55;
+transform:translate(var(--tx,0px),var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .35s}
+button.explore::before{content:"";position:absolute;inset:0;background:radial-gradient(120px 80px at var(--x,50%) var(--y,0%),#ffa6f688,transparent);opacity:.35;transition:opacity .3s}
+button.explore:hover{box-shadow:inset 0 1px 2px #fff,inset 0 -2px 6px #ffa6f6aa,0 0 0 1px #ffffff40,0 26px 60px #000,0 12px 75px #7a5cff88}
+button.explore:hover::before{opacity:1}button.explore:active{scale:.96}
+button.explore span{position:relative}
+#note{display:block;height:20px;margin-top:18px;font-size:13px;color:#aaa6cc;text-align:center}
+body.moved .foot{opacity:0;visibility:hidden}
+@media(max-aspect-ratio:4/5){.p{align-items:flex-end;padding-bottom:9vh}}
+.flare{position:fixed;left:0;right:0;top:50%;height:3px;background:linear-gradient(90deg,transparent 8%,#5a50e0,#ffd0fa,#5a50e0,transparent 92%);filter:blur(3px);opacity:0;pointer-events:none}
+body.on:not(.moved) .flare{animation:fl 2.8s ease-out}@keyframes fl{0%{opacity:0;transform:scaleX(.1)}30%{opacity:.8}100%{opacity:0;transform:scaleX(1.4)}}
+@media(prefers-reduced-motion:reduce){.flare{display:none}}
+</style></head><body>
+<div class="glow"></div>
+<div class="flare"></div>
+<canvas id="c" role="img" aria-label="Mecoverse, spelled in three-dimensional letters"></canvas>
+<nav aria-label="Main"><a class="logo" href="#home">Mecoverse</a><a class="m" href="#explore">Explore</a><a class="m" href="#worlds">Worlds</a><a class="m" href="#about">About</a><a class="cta" href="#enter">Enter</a></nav>
+<div class="foot"><p><strong>A universe with depth.</strong><span>Scroll to move through it.</span></p><button id="re">Replay intro</button></div>
+<main><div id="home"></div><div id="explore"></div><div id="worlds"></div><div id="about"></div><div id="enter"></div></main>
+<div class="p "><div><h2><span class="k">Explore</span><span class="k">the depth</span></h2><p class="k">Sample section. The letters step aside and leave this space for your story.</p></div></div>
+<div class="p r"><div><h2><span class="k">Worlds</span><span class="k">in motion</span></h2><p class="k">Sample section. Each letter trades places as you move from one world to the next.</p></div></div>
+<div class="p c"><div><h2><span class="k">This is</span><span class="k">Mecoverse</span></h2><p class="k">Sample section. Tell visitors what Mecoverse is and why it exists.</p></div></div>
+<div class="p" id="fin"><div class="k"><div class="mag"><button class="explore"><span>Explore</span></button></div><span id="note" role="status"></span></div></div>
+<script src="three.min.js"></script>
+<script>
+const G={"M":{"a":1.372,"p":"M 0.967 0.000 L 0.967 0.360 Q 0.967 0.427 0.972 0.498 Q 0.977 0.568 0.983 0.616 Q 0.988 0.664 0.990 0.677 L 0.984 0.677 L 0.799 0.000 L 0.548 0.000 L 0.362 0.676 L 0.356 0.676 Q 0.358 0.663 0.364 0.616 Q 0.371 0.568 0.376 0.498 Q 0.382 0.427 0.382 0.360 L 0.382 0.000 L 0.087 0.000 L 0.087 1.000 L 0.541 1.000 L 0.692 0.423 L 0.698 0.423 L 0.847 1.000 L 1.285 1.000 L 1.285 0.000"},"e":{"a":0.969,"p":"M 0.917 0.384 L 0.917 0.334 L 0.342 0.334 Q 0.342 0.251 0.379 0.209 Q 0.416 0.167 0.496 0.167 Q 0.568 0.167 0.602 0.198 Q 0.637 0.228 0.637 0.279 L 0.917 0.279 Q 0.917 0.140 0.811 0.061 Q 0.705 -0.017 0.501 -0.017 Q 0.288 -0.017 0.170 0.082 Q 0.052 0.182 0.052 0.384 Q 0.052 0.581 0.167 0.683 Q 0.282 0.785 0.484 0.785 Q 0.695 0.785 0.806 0.686 Q 0.917 0.587 0.917 0.384 M 0.343 0.471 L 0.625 0.471 Q 0.625 0.531 0.591 0.565 Q 0.557 0.600 0.496 0.600 Q 0.359 0.600 0.343 0.471"},"c":{"a":0.969,"p":"M 0.907 0.458 L 0.626 0.458 Q 0.626 0.589 0.484 0.589 Q 0.342 0.589 0.342 0.424 L 0.342 0.342 Q 0.342 0.179 0.490 0.179 Q 0.638 0.179 0.638 0.312 L 0.907 0.312 Q 0.907 0.145 0.790 0.064 Q 0.673 -0.017 0.484 -0.017 Q 0.282 -0.017 0.167 0.084 Q 0.052 0.186 0.052 0.384 Q 0.052 0.581 0.167 0.683 Q 0.282 0.785 0.484 0.785 Q 0.673 0.785 0.790 0.704 Q 0.907 0.624 0.907 0.458"},"o":{"a":0.969,"p":"M 0.917 0.384 Q 0.917 0.188 0.802 0.085 Q 0.686 -0.017 0.484 -0.017 Q 0.282 -0.017 0.167 0.084 Q 0.052 0.186 0.052 0.384 Q 0.052 0.581 0.167 0.683 Q 0.282 0.785 0.484 0.785 Q 0.686 0.785 0.802 0.682 Q 0.917 0.580 0.917 0.384 M 0.342 0.424 L 0.342 0.342 Q 0.342 0.179 0.484 0.179 Q 0.628 0.179 0.628 0.342 L 0.628 0.424 Q 0.628 0.589 0.484 0.589 Q 0.342 0.589 0.342 0.424"},"v":{"a":0.888,"p":"M 0.291 0.000 L 0.000 0.767 L 0.311 0.767 L 0.452 0.289 L 0.462 0.289 L 0.603 0.767 L 0.888 0.767 L 0.594 0.000"},"r":{"a":0.645,"p":"M 0.640 0.769 L 0.640 0.526 L 0.547 0.526 Q 0.456 0.526 0.416 0.480 Q 0.376 0.433 0.376 0.342 L 0.376 0.000 L 0.087 0.000 L 0.087 0.767 L 0.324 0.767 L 0.343 0.651 Q 0.369 0.718 0.426 0.752 Q 0.483 0.786 0.554 0.786 Q 0.587 0.786 0.613 0.778 Q 0.640 0.770 0.640 0.769"},"s":{"a":0.888,"p":"M 0.820 0.538 L 0.551 0.538 Q 0.551 0.580 0.513 0.597 Q 0.487 0.612 0.448 0.612 Q 0.343 0.612 0.343 0.562 Q 0.343 0.535 0.379 0.523 Q 0.416 0.512 0.499 0.499 Q 0.600 0.484 0.669 0.464 Q 0.737 0.445 0.788 0.395 Q 0.839 0.344 0.839 0.254 Q 0.839 0.108 0.729 0.045 Q 0.619 -0.017 0.442 -0.017 Q 0.340 -0.017 0.250 0.011 Q 0.160 0.039 0.103 0.099 Q 0.047 0.158 0.047 0.250 L 0.315 0.250 L 0.315 0.244 Q 0.317 0.195 0.357 0.175 Q 0.397 0.156 0.442 0.156 Q 0.562 0.156 0.562 0.212 Q 0.562 0.241 0.525 0.254 Q 0.487 0.267 0.401 0.282 Q 0.298 0.299 0.232 0.320 Q 0.166 0.340 0.116 0.389 Q 0.067 0.438 0.067 0.525 Q 0.067 0.666 0.174 0.725 Q 0.281 0.785 0.452 0.785 Q 0.606 0.785 0.713 0.725 Q 0.820 0.664 0.820 0.538"}};
+(()=>{
+const cv=document.getElementById('c');let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.outerHTML='<div class="fallback">Mecoverse</div>';document.body.classList.add('on');return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(22,1,.1,100),W=new THREE.Group();S.add(W);
+const L=new THREE.DirectionalLight(0xffffff,1);L.position.set(-4,5,9);L.castShadow=true;L.shadow.mapSize.set(2048,2048);
+Object.assign(L.shadow.camera,{left:-6,right:6,top:5,bottom:-5,near:1,far:30});L.shadow.bias=-.002;L.shadow.radius=4;S.add(L);
+const D=1.55;
+const mat=new THREE.ShaderMaterial({lights:true,uniforms:THREE.UniformsUtils.merge([THREE.UniformsLib.lights,{uD:{value:D},uF:{value:0},uS:{value:-9}}]),
+vertexShader:`#include <common>
+#include <shadowmap_pars_vertex>
+varying vec3 vO,vON,vN,vW;
+void main(){vO=position;vON=normal;vN=normalize(mat3(modelMatrix)*normal);
+#include <beginnormal_vertex>
+#include <defaultnormal_vertex>
+#include <begin_vertex>
+#include <project_vertex>
+#include <worldpos_vertex>
+vW=(modelMatrix*vec4(position,1.)).xyz;
+#include <shadowmap_vertex>
+}`,
+fragmentShader:`#include <common>
+#include <packing>
+#include <lights_pars_begin>
+#include <shadowmap_pars_fragment>
+#include <shadowmask_pars_fragment>
+uniform float uD,uF,uS;varying vec3 vO,vON,vN,vW;
+void main(){
+vec3 n=normalize(vN),pink=vec3(1.,.65,.965),lilac=vec3(.63,.52,.96),peri=vec3(.33,.31,.83),blue=vec3(.15,.2,.79),deep=vec3(.06,.05,.42),ink=vec3(.006,.003,.05);
+float t=clamp(vO.z/uD+.5,0.,1.);
+float g=clamp(.42+vO.x*.34+vO.y*.42+vW.x*.07+vW.y*.09,0.,1.);
+vec3 face=mix(pink,lilac,smoothstep(0.,.5,g));face=mix(face,peri,smoothstep(.45,1.,g));
+vec3 side=mix(ink,deep,smoothstep(0.,.5,t));side=mix(side,blue,smoothstep(.4,.97,t));
+float a=max(dot(n,normalize(vec3(-.8,-.55,.2))),0.),b=max(dot(n,normalize(vec3(.65,.75,.1))),0.);
+side=mix(side,pink,clamp(pow(a,2.2)*t*t+pow(b,4.)*t*t*.85,0.,1.));
+float f=smoothstep(.35,.98,vON.z);
+vec3 col=mix(side,face,f);
+col+=pink*.3*f*(1.-f)*4.;
+col*=mix(mix(.34,.62,f),1.,getShadowMask());
+col+=pink*.3*exp(-pow((vW.x+vW.y*.6-uS)*1.5,2.))*(.3+f*.7);
+gl_FragColor=vec4(col*uF,1.);}`});
+function geo(d){
+const p=new THREE.ShapePath(),k=d.p.split(' ');let i=0;const n=()=>+k[i++];
+while(i<k.length){const c=k[i++];
+if(c=='M')p.moveTo(n(),n());else if(c=='L')p.lineTo(n(),n());else if(c=='Q')p.quadraticCurveTo(n(),n(),n(),n());else if(c=='C')p.bezierCurveTo(n(),n(),n(),n(),n(),n());}
+const g=new THREE.ExtrudeGeometry(p.toShapes(false),{depth:D,curveSegments:20,bevelThickness:.06,bevelSize:.036,bevelOffset:-.012,bevelSegments:6});
+g.computeBoundingBox();const b=g.boundingBox,cx=(b.min.x+b.max.x)/2,cy=(b.min.y+b.max.y)/2;
+g.translate(-cx,-cy,-D/2);return{g,cx,cy,w:d.a}}
+/* rotX, rotY, rotZ, depth offset, lift */
+const P=[[-.34,.48,.13,.25,.02],[.3,.42,-.11,-.2,0],[-.28,-.36,.14,.3,.03],[.34,-.5,-.1,-.15,-.02],
+[.36,.5,.1,0,.02],[-.3,.38,-.13,.35,-.03],[.26,-.3,.15,-.25,.04],[-.36,-.4,-.09,.2,-.02],[.3,-.52,.1,-.05,.02]];
+const items=[...'Mecoverse'].map((c,n)=>{const q=geo(G[c]),m=new THREE.Mesh(q.g,mat.clone());m.castShadow=m.receiveShadow=true;W.add(m);
+return{m,q,r:P[n].slice(0,3).map(v=>v*.9),z:P[n][3],l:P[n][4],end:new THREE.Vector3(),a:n*2.4+.6,delay:.3+[4,0,5,1,6,2,7,3,8][n]*.36}});
+let hh=2,hw=3,cur=0,dist=16,px=0,py=0,mx=0,my=0,t0=performance.now();
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){const w=innerWidth,h=cv.clientHeight||innerHeight;R.setSize(w,h,false);C.aspect=w/h;
+const rows=C.aspect<.8?['Me','co','ver','se']:['Meco','verse'],tn=Math.tan(11*Math.PI/180);let n=0,maxW=0;
+rows.forEach((word,i)=>{const set=items.slice(n,n+word.length);n+=word.length;const tot=set.reduce((s,o)=>s+o.q.w+.2,-.2);maxW=Math.max(maxW,tot);
+let x=-tot/2+(i%2?.14:-.14);const base=((rows.length-1)/2-i)*1.12-.5,turn=new THREE.Euler(.18,i%2?-.27:.27,0);
+set.forEach((o,j)=>{const back=j%2;o.dim=back?.78:1;o.r=[.18+(back?-.04:.03),turn.y+(back?-.05:.05),back?-.065:.065];o.end.set(x+o.q.cx,o.q.cy-.4,back?-.14:.12).applyEuler(new THREE.Euler(.18,turn.y*.25,0));o.end.y+=base+.4;x+=o.q.w+.2})});
+dist=Math.max((rows.length*1.12+1)/(2*tn),(maxW+.6)/(2*tn*C.aspect));C.updateProjectionMatrix();hh=dist*tn;hw=hh*C.aspect}
+addEventListener('resize',size);size();
+addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1;
+const nv=document.querySelector('nav'),b=nv.getBoundingClientRect();nv.style.setProperty('--x',e.clientX-b.left+'px')});
+document.getElementById('re').onclick=()=>{t0=performance.now();cur=0;scrollTo({top:0,behavior:'instant'});lock(!still);document.body.classList.remove('on')};
+const SL=[[[.2,.6],[.5,.72],[.84,.52],[.37,.2],[.72,.14],[.2,-.26],[.55,-.34],[.86,-.3],[.45,-.7]],
+[[-.2,.6],[-.5,.72],[-.84,.52],[-.37,.2],[-.72,.14],[-.2,-.26],[-.55,-.34],[-.86,-.3],[-.45,-.7]],
+[[-.8,.55],[-.36,.68],[.36,.68],[.8,.55],[-.84,-.04],[.84,-.04],[-.62,-.68],[0,-.74],[.62,-.68]]];
+const PM=[[0,1,2,3,4,5,6,7,8],[7,3,5,0,8,2,4,1,6],[0,1,2,3,4,6,7,8,5]];
+function pose(k,i){const o=items[i],r=o.r,e=o.end;
+if(k==0)return[e.x,e.y,e.z,...r,1,o.dim];
+if(k==4)return[e.x*.78,e.y*.78+hh*.14,e.z*.78,...r,.78,o.dim];
+const j=PM[k-1][i],tall=C.aspect<.8,p=tall?[(j%3-1)*.62,.66-Math.floor(j/3)*.27]:SL[k-1][j];
+const z=[-2.8,.9,-1.3,1.5,-.4,-3.2,.5,-2,1.1][(i+k*4)%9],m=(dist-z)/dist;
+return[p[0]*hw*m,p[1]*hh*m,z,Math.cos(i*1.3+k*1.7)*.5,Math.sin(i*1.9+k*2.3)*.7,Math.sin(i*2.7+k)*.35,Math.min(hh*.3,hw*(tall?.22:.19))*(1+z*.12),Math.min(1,Math.max(.38,1+z*.2))]}
+const panels=[...document.querySelectorAll('.p')].map(el=>({el,kids:[...el.querySelectorAll('.k')]}));
+function words(){panels.forEach((Q,n)=>{const d=cur-n-1,ad=Math.abs(d),v=1-sm((ad-.18)/.5);Q.el.style.opacity=v;Q.el.style.visibility=v>.01?'visible':'hidden';
+if(v>.01)Q.kids.forEach((k,j)=>{const x=d*(1+j*.18);k.style.transform=`translate3d(0,${-x*44}vh,0) perspective(900px) rotateX(${-x*50}deg) scale(${Math.max(.4,1+x*.4)})`;k.style.filter=ad>.05?`blur(${ad*13}px)`:'none'})})}
+let locked=false,last=performance.now();
+const stop=v=>{if(locked)v.preventDefault()};
+['wheel','touchmove'].forEach(n=>addEventListener(n,stop,{passive:false}));
+addEventListener('keydown',v=>{if([' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(v.key))stop(v)});
+function lock(v){locked=v;document.documentElement.style.overflow=v?'hidden':''}
+history.scrollRestoration='manual';scrollTo({top:0,behavior:'instant'});lock(!still);
+const sm=x=>{x=Math.min(Math.max(x,0),1);return x*x*x*(x*(x*6-15)+10)};
+R.setAnimationLoop(now=>{
+const dt=Math.min((now-last)/1000,.05);last=now;
+const t=still?30:Math.max(0,(now-t0)/800),idle=still?0:1,s=sm((t-7.5)/4)*idle;
+const max=document.documentElement.scrollHeight-innerHeight;
+if(locked&&t>8.8)lock(false);
+const gap=(locked||max<=0?0:scrollY/max*4)-cur,step=gap*(1-Math.exp(-dt*7));
+cur+=still?gap:Math.sign(step)*Math.min(Math.abs(step),dt*2.6);
+document.body.classList.toggle('end',cur>3.6);words();
+document.body.classList.toggle('moved',cur>.12);
+const K=Math.max(0,Math.min(Math.floor(cur),3)),fr=cur-K;
+items.forEach((o,i)=>{const u=(t-o.delay)/5.6,e=sm(u),q=1-e,a=o.a+q*1.1,U=o.m.material.uniforms;
+const g=Math.min(1,Math.max(0,(fr-(i*5%9)*.018)/.856)),f=g*.3+sm(g)*.7,A=pose(K,i),B=pose(K+1,i),V=A.map((v,n)=>v+(B[n]-v)*f),arc=Math.sin(Math.PI*f);
+o.m.visible=u>0;U.uF.value=sm(u*3.2)*V[7];U.uS.value=cur>3?-7+14*sm((cur-3.35)/.65):-7+14*sm((t-8.4)/3.4);
+const near=[0,3,4,7].includes(i),sp=near?1.5:2.8,w=q*q;
+o.m.position.set(V[0]*(1+sp*q),V[1]*(1+sp*q)+Math.sin(t*.45+i)*.03*s,V[2]+arc*((i*4)%9-4)*.95+dist*(near?.93:-.9)*q);
+o.m.rotation.set(V[3]+arc*.8+w*(i%2?4:-4)+Math.sin(t*.5+i*1.7)*.03*s,V[4]+arc*(i%2?.9:-.9)+w*(i%3?-5.2:5.2)+Math.cos(t*.4+i)*.06*s,V[5]+w*(i%2?-1.6:1.6));
+const dg=.5+.5*sm((u-.4)/.6);o.m.scale.set(V[6],V[6],V[6]*dg);o.m.translateZ(D*.5*(1-dg)*V[6])});
+mx+=(px-mx)*.025;my+=(py-my)*.025;
+const k=sm(t/10);
+W.rotation.set(my*.09*idle+(1-k)*.14,mx*.14*idle-(1-k)*.75,(1-k)*-.12);
+W.position.y=-.04;
+W.rotation.y+=Math.sin(cur*Math.PI)*.17*idle;W.rotation.x+=Math.sin(cur*Math.PI*.5)**2*.05*idle;
+C.position.set(0,0,dist*(1.14-.14*sm(t/11)));
+L.position.set(-6+k*2+mx*3,5-my*2,9);
+if(t>8.5)document.body.classList.add('on');
+R.render(S,C)});
+const mag=document.querySelector('.mag'),eb=mag.firstElementChild;
+mag.addEventListener('pointermove',v=>{const r=mag.getBoundingClientRect(),x=(v.clientX-r.left)/r.width-.5,y=(v.clientY-r.top)/r.height-.5,b=eb.style;
+if(!still){b.setProperty('--tx',x*22+'px');b.setProperty('--ty',y*16+'px');b.setProperty('--ry',x*24+'deg');b.setProperty('--rx',-y*24+'deg')}
+b.setProperty('--x',(x+.5)*100+'%');b.setProperty('--y',(y+.5)*100+'%')});
+mag.addEventListener('pointerleave',()=>eb.removeAttribute('style'));
+eb.onclick=()=>document.getElementById('note').textContent='This page is not connected yet.';
+})();
+</script></body></html>
