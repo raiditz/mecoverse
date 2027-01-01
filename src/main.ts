@@ -141,8 +141,8 @@ mag.addEventListener('pointermove',v=>{const r=mag.getBoundingClientRect(),x=(v.
 if(!still){b.setProperty('--tx',x*22+'px');b.setProperty('--ty',y*16+'px');b.setProperty('--ry',x*24+'deg');b.setProperty('--rx',-y*24+'deg')}
 b.setProperty('--x',(x+.5)*100+'%');b.setProperty('--y',(y+.5)*100+'%')});
 mag.addEventListener('pointerleave',()=>eb.removeAttribute('style'));
-const say=()=>{document.getElementById('note')!.textContent='This page is not connected yet.'};
-eb.onclick=say;
+
+eb.onclick=()=>{location.href='explore.html'};
 const toast=document.getElementById('toast')!;let tm=0;
 document.querySelectorAll<HTMLAnchorElement>('.links a').forEach(a=>a.addEventListener('click',v=>{v.preventDefault();
 toast.textContent=a.textContent+' is not connected yet.';toast.classList.add('show');clearTimeout(tm);tm=window.setTimeout(()=>toast.classList.remove('show'),2200)}));
