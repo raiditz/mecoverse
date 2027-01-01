@@ -2,6 +2,7 @@ import { items, creators, type Item, type Kind } from './data';
 import { Viewer, shot as art } from './world';
 import './app.css';
 
+try { sessionStorage.setItem('mv-intro', '1'); } catch { /* private mode */ }
 const app = document.getElementById('app')!, view = document.getElementById('view') as HTMLDialogElement;
 const K = (n: number) => n > 999 ? (n / 1000).toFixed(1) + 'k' : String(n);
 const card = (i: Item, cls = '') => `<button class="card ${cls}" data-id="${i.id}"><span class="art"><img src="${art(i)}" alt=""></span><span><b>${i.title}</b><small>${i.by}</small><em>${i.text}</em><small>♥ ${K(i.likes)} in ${i.tag}</small></span></button>`;
@@ -79,13 +80,11 @@ function render() {
   if (page === 'new') pending = 's-new';
   if (pending) { jump(pending); pending = ''; }
 }
-let warp = 40, timer = 0;
+let timer = 0;
+const warp = 0;
 function route() {
-  view.close(); warp = 45;
-  const [page, arg] = location.hash.slice(2).split('?')[0].split('/');
-  document.getElementById('title')!.textContent = page === 'browse' ? (arg === 'All' ? 'Everything' : arg + 's') : page === 'creator' ? 'Creator' : 'Explore';
-  document.body.classList.remove('warp'); void document.body.offsetWidth; document.body.classList.add('warp');
-  clearTimeout(timer); timer = window.setTimeout(render, still || !app.innerHTML ? 0 : 420);
+  view.close(); clearTimeout(timer); app.classList.add('fade');
+  timer = window.setTimeout(() => { render(); app.classList.remove('fade'); }, app.innerHTML ? 220 : 0);
 }
 document.addEventListener('click', e => {
   const el = (e.target as Element).closest<HTMLElement>('[data-id],[data-pick],[data-close],[data-step],[data-wire],[data-jump],[data-find]'); if (!el) return;
@@ -112,7 +111,7 @@ const stars = Array.from({ length: 420 }, () => [Math.random() * 2 - 1, Math.ran
 let sy = 0;
 function loop(now: number) {
   const w = sky.width = innerWidth, h = sky.height = innerHeight, v = still ? 0 : warp + Math.min(20, Math.abs(scrollY - sy) * .4) + .5;
-  sy = scrollY; warp *= .95;
+  sy = scrollY; 
   stars.forEach((s, i) => { s[2] -= v * .0006; if (s[2] <= .02) s[2] = 1;
     const at = (z: number) => [w / 2 + s[0] / z * w * .28, h / 2 + s[1] / z * h * .28], a = at(s[2]), b = at(s[2] + v * .004 + .003);
     x.strokeStyle = ['#ffa6f6', '#8d86ff', '#4350e8', '#fff'][i % 4]; x.globalAlpha = 1 - s[2]; x.lineWidth = (1 - s[2]) * 2.2; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); });

@@ -80,7 +80,6 @@ dist=Math.max((rows.length*1.12+1)/(2*tn),(maxW+.6)/(2*tn*C.aspect));C.updatePro
 addEventListener('resize',size);size();
 addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1;
 const nv=document.querySelector('nav')!,b=nv.getBoundingClientRect();nv.style.setProperty('--x',e.clientX-b.left+'px')});
-document.getElementById('re')!.onclick=()=>{t0=performance.now();cur=0;shuffle();document.body.classList.remove('hit');scrollTo({top:0,behavior:'instant'});lock(!still);document.body.classList.remove('on')};
 const SL=[[[.2,.6],[.5,.72],[.84,.52],[.37,.2],[.72,.14],[.2,-.26],[.55,-.34],[.86,-.3],[.45,-.7]],
 [[-.2,.6],[-.5,.72],[-.84,.52],[-.37,.2],[-.72,.14],[-.2,-.26],[-.55,-.34],[-.86,-.3],[-.45,-.7]],
 [[-.8,.55],[-.36,.68],[.36,.68],[.8,.55],[-.84,-.04],[.84,-.04],[-.62,-.68],[0,-.74],[.62,-.68]]];
@@ -99,7 +98,8 @@ const stop=(v: Event)=>{if(locked)v.preventDefault()};
 ['wheel','touchmove'].forEach(n=>addEventListener(n,stop,{passive:false}));
 addEventListener('keydown',v=>{if([' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(v.key))stop(v)});
 function lock(v: boolean){locked=v;document.documentElement.style.overflow=v?'hidden':''}
-history.scrollRestoration='manual';scrollTo({top:0,behavior:'instant'});lock(!still);
+history.scrollRestoration='manual';scrollTo({top:0,behavior:'instant'});const seen=(()=>{try{const v=sessionStorage.getItem('mv-intro');sessionStorage.setItem('mv-intro','1');return !!v}catch{return false}})();
+lock(!still&&!seen);if(seen){t0-=1e5;landed=true}
 const sm=(x: number)=>{x=Math.min(Math.max(x,0),1);return x*x*x*(x*(x*6-15)+10)};
 R.setAnimationLoop((now: number)=>{
 const dt=Math.min((now-last)/1000,.05);last=now;
@@ -142,7 +142,7 @@ if(!still){b.setProperty('--tx',x*22+'px');b.setProperty('--ty',y*16+'px');b.set
 b.setProperty('--x',(x+.5)*100+'%');b.setProperty('--y',(y+.5)*100+'%')});
 mag.addEventListener('pointerleave',()=>eb.removeAttribute('style'));
 
-const go=(u: string)=>{document.body.classList.add('leave');setTimeout(()=>location.href=u,still?0:950)};
+const go=(u: string)=>{document.body.classList.add('leave');setTimeout(()=>location.href=u,still?0:350)};
 addEventListener('pageshow',()=>document.body.classList.remove('leave'));
 eb.onclick=()=>go('explore.html');
 const to: Record<string,string>={'Discover spaces':'browse/Space','Featured stories':'','What’s new':'new','Browse worlds':'browse/World','Collections':'browse/All','Create a world':'creator'};
