@@ -142,8 +142,14 @@ if(!still){b.setProperty('--tx',x*22+'px');b.setProperty('--ty',y*16+'px');b.set
 b.setProperty('--x',(x+.5)*100+'%');b.setProperty('--y',(y+.5)*100+'%')});
 mag.addEventListener('pointerleave',()=>eb.removeAttribute('style'));
 
-eb.onclick=()=>{location.href='explore.html'};
+const leave=(h: string)=>{document.body.classList.add('warp');setTimeout(()=>location.href='explore.html'+h,still?0:650)};
+addEventListener('pageshow',()=>document.body.classList.remove('warp'));
+eb.onclick=()=>leave('');
+document.querySelector('nav a[href="explore.html"]')!.addEventListener('click',v=>{v.preventDefault();leave('')});
+const to: Record<string,string>={'Discover spaces':'s/spaces','Featured stories':'s/featured','What’s new':'s/new','Browse worlds':'s/worlds','Collections':'browse/All','Create a world':'creator','The team':'s/creators'};
+
 const toast=document.getElementById('toast')!;let tm=0;
 document.querySelectorAll<HTMLAnchorElement>('.links a').forEach(a=>a.addEventListener('click',v=>{v.preventDefault();
+const h=to[a.textContent!];if(h){leave('#/'+h);return}
 toast.textContent=a.textContent+' is not connected yet.';toast.classList.add('show');clearTimeout(tm);tm=window.setTimeout(()=>toast.classList.remove('show'),2200)}));
 })();
