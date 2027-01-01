@@ -142,14 +142,12 @@ if(!still){b.setProperty('--tx',x*22+'px');b.setProperty('--ty',y*16+'px');b.set
 b.setProperty('--x',(x+.5)*100+'%');b.setProperty('--y',(y+.5)*100+'%')});
 mag.addEventListener('pointerleave',()=>eb.removeAttribute('style'));
 
-const leave=(h: string)=>{document.body.classList.add('warp');setTimeout(()=>location.href='explore.html'+h,still?0:650)};
-addEventListener('pageshow',()=>document.body.classList.remove('warp'));
-eb.onclick=()=>leave('');
-document.querySelector('nav a[href="explore.html"]')!.addEventListener('click',v=>{v.preventDefault();leave('')});
-const to: Record<string,string>={'Discover spaces':'s/spaces','Featured stories':'s/featured','What’s new':'s/new','Browse worlds':'s/worlds','Collections':'browse/All','Create a world':'creator','The team':'s/creators'};
-
+const go=(u: string)=>{document.body.classList.add('leave');setTimeout(()=>location.href=u,still?0:950)};
+addEventListener('pageshow',()=>document.body.classList.remove('leave'));
+eb.onclick=()=>go('explore.html');
+const to: Record<string,string>={'Discover spaces':'browse/Space','Featured stories':'','What’s new':'new','Browse worlds':'browse/World','Collections':'browse/All','Create a world':'creator'};
 const toast=document.getElementById('toast')!;let tm=0;
-document.querySelectorAll<HTMLAnchorElement>('.links a').forEach(a=>a.addEventListener('click',v=>{v.preventDefault();
-const h=to[a.textContent!];if(h){leave('#/'+h);return}
-toast.textContent=a.textContent+' is not connected yet.';toast.classList.add('show');clearTimeout(tm);tm=window.setTimeout(()=>toast.classList.remove('show'),2200)}));
+document.querySelectorAll<HTMLAnchorElement>('.links a,nav a[href="explore.html"]').forEach(a=>a.addEventListener('click',v=>{v.preventDefault();const t=a.textContent!;
+if(t=='Explore')return go('explore.html');if(t in to)return go('explore.html#/'+to[t]);
+toast.textContent=t+' is not connected yet.';toast.classList.add('show');clearTimeout(tm);tm=window.setTimeout(()=>toast.classList.remove('show'),2200)}));
 })();
